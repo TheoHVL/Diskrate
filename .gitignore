@@ -1,0 +1,36 @@
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+
+# Dépendances
+node_modules/
+
+# Builds
+dist/
+build/
+.next/
+out/
+.turbo/
+target/
+
+# Expo / React Native
+.expo/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Tests
+coverage/
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Documents privés (à conserver hors du dépôt public)
+private/
