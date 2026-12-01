@@ -1,8 +1,8 @@
 # Diskrate
 
-> Note, critique et suis ta musique, sur toutes tes plateformes de streaming.
+> Rate what you hear. Dig what you don't.
 
-**Statut : en conception.** Aucune fonctionnalité n'est encore disponible. Voir la [roadmap](ROADMAP.md).
+**Statut : fondations techniques en place (étape 0).** Aucune fonctionnalité utilisateur n'est encore disponible. Voir la [roadmap](ROADMAP.md).
 
 ---
 
@@ -18,18 +18,18 @@ Diskrate est une application web, desktop et mobile pour les passionnés d'écou
 
 Diskrate fonctionne avec **Spotify, Deezer et Apple Music**.
 
-Le nom combine *disk* (le disque), *crate* (le bac à vinyles du *crate digging*, la recherche de pépites musicales) et *rate* (noter).
+Le nom combine _disk_ (le disque), _crate_ (le bac à vinyles du _crate digging_, la recherche de pépites musicales) et _rate_ (noter).
 
 ## Fonctionnalités principales
 
-| Domaine | Fonctionnalités |
-|---|---|
-| Statistiques | Import de l'historique complet, tops par période, récapitulatif annuel disponible toute l'année |
-| Journal | Notes, critiques, journal d'écoute daté, listes |
-| Social | Profil vitrine, amis, fil d'activité, commentaires, recommandations entre amis, partage externe |
-| Communautés | Espaces par artiste ou scène, forums, modération, pages artistes vérifiées |
-| Écoute | Extraits de 30 secondes, liens directs vers la plateforme de l'utilisateur, écoute en cours (optionnelle) |
-| Découverte | Concerts et événements à proximité, recommandations personnalisées |
+| Domaine      | Fonctionnalités                                                                                           |
+| ------------ | --------------------------------------------------------------------------------------------------------- |
+| Statistiques | Import de l'historique complet, tops par période, récapitulatif annuel disponible toute l'année           |
+| Journal      | Notes, critiques, journal d'écoute daté, listes                                                           |
+| Social       | Profil vitrine, amis, fil d'activité, commentaires, recommandations entre amis, partage externe           |
+| Communautés  | Espaces par artiste ou scène, forums, modération, pages artistes vérifiées                                |
+| Écoute       | Extraits de 30 secondes, liens directs vers la plateforme de l'utilisateur, écoute en cours (optionnelle) |
+| Découverte   | Concerts et événements à proximité, recommandations personnalisées                                        |
 
 Le détail est dans le [cahier des charges](docs/SPECIFICATIONS.md).
 
@@ -41,17 +41,50 @@ Voir [l'architecture](docs/ARCHITECTURE.md).
 
 ## Documentation
 
-| Document | Contenu |
-|---|---|
-| [ROADMAP.md](ROADMAP.md) | Étapes du projet et avancement |
-| [docs/SPECIFICATIONS.md](docs/SPECIFICATIONS.md) | Cahier des charges : périmètre, hors périmètre, contraintes |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Stack, organisation du dépôt, modèle de données, sources externes |
-| [docs/DESIGN.md](docs/DESIGN.md) | Principes d'interface et vocabulaire |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | Journal des décisions |
+| Document                                         | Contenu                                                           |
+| ------------------------------------------------ | ----------------------------------------------------------------- |
+| [ROADMAP.md](ROADMAP.md)                         | Étapes du projet et avancement                                    |
+| [docs/SPECIFICATIONS.md](docs/SPECIFICATIONS.md) | Cahier des charges : périmètre, hors périmètre, contraintes       |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)     | Stack, organisation du dépôt, modèle de données, sources externes |
+| [docs/DESIGN.md](docs/DESIGN.md)                 | Principes d'interface et vocabulaire                              |
+| [docs/DECISIONS.md](docs/DECISIONS.md)           | Journal des décisions                                             |
 
 ## Installation
 
-Les instructions seront ajoutées à la fin de l'étape 0 (fondations).
+### Prérequis
+
+- Node.js 22 ou plus
+- pnpm 10 (`corepack enable` l'active automatiquement)
+- Docker, pour la base de données locale (ou un PostgreSQL 16+ installé à la main)
+
+### Démarrage
+
+```bash
+pnpm install
+pnpm db:up
+cp apps/api/.env.example apps/api/.env
+cp apps/web/.env.example apps/web/.env.local
+pnpm --filter @diskrate/api db:migrate
+pnpm dev
+```
+
+Dans `apps/api/.env`, remplacer `JWT_SECRET` par une valeur aléatoire (la commande pour en générer une est indiquée dans le fichier).
+
+- API : http://localhost:3000 (état : `/health`)
+- Web : http://localhost:3001
+
+### Commandes
+
+| Commande                      | Effet                                                    |
+| ----------------------------- | -------------------------------------------------------- |
+| `pnpm dev`                    | Lance toutes les applications en mode développement      |
+| `pnpm build`                  | Compile toutes les applications                          |
+| `pnpm lint`                   | Analyse statique (oxlint)                                |
+| `pnpm typecheck`              | Vérification des types                                   |
+| `pnpm test`                   | Tests unitaires                                          |
+| `pnpm test:e2e`               | Tests end-to-end de l'API (nécessite la base de données) |
+| `pnpm format`                 | Formate le code (Prettier)                               |
+| `pnpm db:up` / `pnpm db:down` | Démarre / arrête PostgreSQL (Docker)                     |
 
 ## Licence
 

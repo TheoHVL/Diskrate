@@ -9,18 +9,21 @@ Fournir une application web, desktop et mobile centrée sur l'**écoute** de mus
 ## 2. Périmètre fonctionnel
 
 ### F1 · Import et statistiques
+
 - **F1.1** Import de l'historique depuis les exports RGPD Spotify, Deezer et Apple Music.
 - **F1.2** Synchronisation continue des écoutes via Last.fm et ListenBrainz.
 - **F1.3** Statistiques : tops morceaux, artistes, albums et genres par période ; temps d'écoute ; évolution des goûts.
 - **F1.4** Récapitulatif annuel consultable à tout moment et sur n'importe quelle période.
 
 ### F2 · Journal et critiques
+
 - **F2.1** Catalogue unifié de morceaux, albums et artistes.
 - **F2.2** Notation et critique de morceaux, albums et artistes.
 - **F2.3** Journal d'écoute daté, avec notes personnelles.
 - **F2.4** Listes personnalisées.
 
 ### F3 · Profil et social
+
 - **F3.1** Profil vitrine : tops morceaux, artistes et genres, critiques mises en avant.
 - **F3.2** Système d'amis et d'abonnements.
 - **F3.3** Fil d'activité, commentaires et réactions.
@@ -28,6 +31,7 @@ Fournir une application web, desktop et mobile centrée sur l'**écoute** de mus
 - **F3.5** Partage externe : lien universel par morceau, artiste ou critique ; aperçus enrichis (Open Graph) ; cartes visuelles au format story.
 
 ### F4 · Communautés
+
 - **F4.1** Espaces communautaires par artiste, genre ou scène.
 - **F4.2** Forums et fils de discussion par espace.
 - **F4.3** Rôles de modération, signalements, bannissements.
@@ -35,20 +39,24 @@ Fournir une application web, desktop et mobile centrée sur l'**écoute** de mus
 - **F4.5** Discussion en temps réel dans les espaces communautaires.
 
 ### F5 · Écoute en cours
+
 - **F5.1** Fonction optionnelle, désactivée par défaut, activée explicitement par l'utilisateur.
 - **F5.2** Desktop : détection du morceau en cours.
 - **F5.3** Mobile : détection du morceau en cours, dans la limite de ce que permet le système d'exploitation.
 
 ### F6 · Écoute d'extraits
+
 - **F6.1** Lecture instantanée d'un extrait de 30 secondes depuis n'importe quel morceau affiché, via un mini-lecteur persistant.
 - **F6.2** Bouton "Écouter sur…" ouvrant le morceau dans la plateforme choisie par l'utilisateur.
 
 ### F7 · Concerts et événements
+
 - **F7.1** Concerts et événements des artistes écoutés, à proximité de l'utilisateur.
 - **F7.2** Alertes personnalisées.
 - **F7.3** Journal des concerts auxquels l'utilisateur a assisté.
 
 ### F8 · Recommandations
+
 - **F8.1** Recommandations personnalisées à partir des statistiques d'écoute.
 - **F8.2** Découverte d'artistes peu exposés proches des goûts de l'utilisateur.
 
@@ -56,19 +64,19 @@ Fournir une application web, desktop et mobile centrée sur l'**écoute** de mus
 
 Les éléments suivants ont été volontairement écartés. Chacun peut être réévalué si les raisons indiquées ne tiennent plus.
 
-| Élément | Raison |
-|---|---|
+| Élément                              | Raison                                                                                                                                                                                              |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Messagerie privée entre utilisateurs | Coût élevé (temps réel, modération, prévention du harcèlement) pour une valeur faible face aux messageries existantes. Le besoin est couvert par le partage externe (F3.5) et les communautés (F4). |
-| Lecture intégrale des morceaux | Impossible sans licences de diffusion. Remplacée par les extraits et les liens vers les plateformes (F6). |
-| Reconnaissance musicale par le micro | Hors du cœur du projet. Pourrait être ajoutée via un service tiers. |
+| Lecture intégrale des morceaux       | Impossible sans licences de diffusion. Remplacée par les extraits et les liens vers les plateformes (F6).                                                                                           |
+| Reconnaissance musicale par le micro | Hors du cœur du projet. Pourrait être ajoutée via un service tiers.                                                                                                                                 |
 
 ## 4. Plateformes prises en charge
 
-| Plateforme | Import d'historique | Extraits | Liens directs |
-|---|---|---|---|
-| Spotify | Export RGPD (JSON, historique de streaming étendu) | Non | Oui |
-| Deezer | Export RGPD (XLSX) | Oui | Oui |
-| Apple Music | Export RGPD (CSV, Play Activity) | Oui | Oui |
+| Plateforme  | Import d'historique                                | Extraits | Liens directs |
+| ----------- | -------------------------------------------------- | -------- | ------------- |
+| Spotify     | Export RGPD (JSON, historique de streaming étendu) | Non      | Oui           |
+| Deezer      | Export RGPD (XLSX)                                 | Oui      | Oui           |
+| Apple Music | Export RGPD (CSV, Play Activity)                   | Oui      | Oui           |
 
 Les extraits des morceaux écoutés sur Spotify sont fournis via Deezer ou Apple, grâce à la correspondance entre plateformes (voir [architecture](ARCHITECTURE.md)).
 

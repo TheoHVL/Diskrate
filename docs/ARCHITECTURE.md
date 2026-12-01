@@ -2,15 +2,19 @@
 
 ## 1. Stack
 
-| Couche | Technologie |
-|---|---|
-| Langage | TypeScript |
-| Back-end | Node.js (NestJS ou Fastify, à arbitrer) |
-| Base de données | PostgreSQL |
-| Web | Next.js |
-| Desktop | Tauri (réutilise l'interface web) |
-| Mobile | React Native (Expo) |
-| Temps réel | WebSockets |
+| Couche           | Technologie                                  |
+| ---------------- | -------------------------------------------- |
+| Langage          | TypeScript                                   |
+| Monorepo         | pnpm workspaces + Turborepo                  |
+| Back-end         | NestJS (Node.js 22+, ESM)                    |
+| Base de données  | PostgreSQL + Prisma (ORM, migrations)        |
+| Validation       | Zod (schémas partagés entre API et web)      |
+| Authentification | Mots de passe hachés (Argon2id) + jetons JWT |
+| Web              | Next.js (App Router) + Tailwind CSS          |
+| Desktop          | Tauri (réutilise l'interface web)            |
+| Mobile           | React Native (Expo)                          |
+| Temps réel       | WebSockets                                   |
+| Qualité          | oxlint, Prettier, Vitest, GitHub Actions     |
 
 ## 2. Organisation du dépôt
 
@@ -56,14 +60,14 @@ Ajouter une plateforme revient à écrire un nouvel adaptateur, sans modifier le
 
 ## 5. Sources de données externes
 
-| Source | Usage |
-|---|---|
-| MusicBrainz | Catalogue de référence, identifiants stables, ISRC, genres |
-| ListenBrainz / Last.fm | Synchronisation continue des écoutes, données de recommandation |
-| API Spotify | Résolution des identifiants, métadonnées, pochettes, liens |
-| API Deezer | Métadonnées, extraits, liens |
-| iTunes Search API / Apple Music API | Métadonnées, extraits, liens |
-| Ticketmaster Discovery (à confirmer) | Concerts et événements |
+| Source                               | Usage                                                           |
+| ------------------------------------ | --------------------------------------------------------------- |
+| MusicBrainz                          | Catalogue de référence, identifiants stables, ISRC, genres      |
+| ListenBrainz / Last.fm               | Synchronisation continue des écoutes, données de recommandation |
+| API Spotify                          | Résolution des identifiants, métadonnées, pochettes, liens      |
+| API Deezer                           | Métadonnées, extraits, liens                                    |
+| iTunes Search API / Apple Music API  | Métadonnées, extraits, liens                                    |
+| Ticketmaster Discovery (à confirmer) | Concerts et événements                                          |
 
 Les conditions d'accès de ces API doivent être vérifiées au moment de chaque intégration.
 
