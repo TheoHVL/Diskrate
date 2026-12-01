@@ -1,0 +1,183 @@
+// Diskrate database schema.
+// The catalogue (artists, albums, tracks) is independent of streaming platforms:
+// a track is identified by its ISRC and linked to its id on each platform.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Platform {
+  SPOTIFY
+  DEEZER
+  APPLE_MUSIC
+}
+
+/// Where a listen comes from.
+enum ListenSource {
+  SPOTIFY_EXPORT
+  DEEZER_EXPORT
+  APPLE_MUSIC_EXPORT
+  LASTFM
+  LISTENBRAINZ
+  DESKTOP
+}
+
+// ---------------------------------------------------------------------------
+// Users
+// ---------------------------------------------------------------------------
+
+model User {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  email        String   @unique
+  username     String   @unique
+  passwordHash String
+  displayName  String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  listens Listen[]
+}
+
+// ---------------------------------------------------------------------------
+// Catalogue
+// ---------------------------------------------------------------------------
+
+model Artist {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  name      String
+  /// MusicBrainz identifier
+  mbid      String?  @unique @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tracks        TrackArtist[]
+  albums        AlbumArtist[]
+  platformLinks ArtistPlatformLink[]
+
+  @@index([name])
+}
+
+model Album {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  title       String
+  releaseDate DateTime? @db.Date
+  coverUrl    String?
+  /// MusicBrainz release group identifier
+  mbid        String?   @unique @db.Uuid
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  artists AlbumArtist[]
+  tracks  Track[]
+
+  @@index([title])
+}
+
+model Track {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  title      String
+  durationMs Int?
+  /// International Standard Recording Code: shared identifier across platforms.
+  /// Not unique: catalogue data may contain duplicates.
+  isrc       String?
+  /// MusicBrainz recording identifier
+  mbid       String?  @unique @db.Uuid
+  albumId    String?  @db.Uuid
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  album         Album?              @relation(fields: [albumId], references: [id], onDelete: SetNull)
+  artists       TrackArtist[]
+  platformLinks TrackPlatformLink[]
+  listens       Listen[]
+
+  @@index([isrc])
+  @@index([albumId])
+}
+
+/// Ordered artists of a track (main artist first, then featurings).
+model TrackArtist {
+  trackId  String @db.Uuid
+  artistId String @db.Uuid
+  position Int
+
+  track  Track  @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  artist Artist @relation(fields: [artistId], references: [id], onDelete: Cascade)
+
+  @@id([trackId, artistId])
+  @@index([artistId])
+}
+
+/// Ordered artists of an album.
+model AlbumArtist {
+  albumId  String @db.Uuid
+  artistId String @db.Uuid
+  position Int
+
+  album  Album  @relation(fields: [albumId], references: [id], onDelete: Cascade)
+  artist Artist @relation(fields: [artistId], references: [id], onDelete: Cascade)
+
+  @@id([albumId, artistId])
+  @@index([artistId])
+}
+
+// ---------------------------------------------------------------------------
+// Platform links
+// ---------------------------------------------------------------------------
+
+/// Id of a track on a streaming platform. A track can have several ids on the
+/// same platform (regional or duplicate releases).
+model TrackPlatformLink {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  trackId    String   @db.Uuid
+  platform   Platform
+  platformId String
+  createdAt  DateTime @default(now())
+
+  track Track @relation(fields: [trackId], references: [id], onDelete: Cascade)
+
+  @@unique([platform, platformId])
+  @@index([trackId])
+}
+
+model ArtistPlatformLink {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  artistId   String   @db.Uuid
+  platform   Platform
+  platformId String
+  createdAt  DateTime @default(now())
+
+  artist Artist @relation(fields: [artistId], references: [id], onDelete: Cascade)
+
+  @@unique([platform, platformId])
+  @@index([artistId])
+}
+
+// ---------------------------------------------------------------------------
+// Listening history
+// ---------------------------------------------------------------------------
+
+model Listen {
+  id        String       @id @default(uuid(7)) @db.Uuid
+  userId    String       @db.Uuid
+  trackId   String       @db.Uuid
+  playedAt  DateTime
+  /// Time actually listened, when known (exports provide it, live sources may not).
+  msPlayed  Int?
+  skipped   Boolean?
+  source    ListenSource
+  createdAt DateTime     @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  track Track @relation(fields: [trackId], references: [id], onDelete: Cascade)
+
+  /// Prevents duplicates when the same history is imported twice.
+  @@unique([userId, trackId, playedAt])
+  @@index([userId, playedAt])
+  @@index([trackId])
+}
