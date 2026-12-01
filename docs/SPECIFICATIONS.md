@@ -80,6 +80,19 @@ Les éléments suivants ont été volontairement écartés. Chacun peut être r�
 
 Les extraits des morceaux écoutés sur Spotify sont fournis via Deezer ou Apple, grâce à la correspondance entre plateformes (voir [architecture](ARCHITECTURE.md)).
 
+L'export RGPD sert uniquement à importer le passé, une seule fois. Les nouvelles écoutes sont ensuite récupérées automatiquement (F1.2) : via Last.fm ou ListenBrainz, via les API des plateformes lorsque leur accès le permet, et via l'application desktop (F5.2).
+
+### Plateformes envisagées ultérieurement
+
+| Plateforme           | Intérêt                                  | Obstacle actuel                                                      |
+| -------------------- | ---------------------------------------- | -------------------------------------------------------------------- |
+| YouTube Music        | Très utilisée                            | Pas d'API officielle d'historique (export Google Takeout uniquement) |
+| SoundCloud           | Artistes émergents et scènes underground | Pas d'historique d'écoute accessible par API                         |
+| Bandcamp             | Artistes indépendants                    | Pas d'API publique d'historique                                      |
+| Tidal, Amazon, Qobuz | Audiences plus restreintes               | À évaluer                                                            |
+
+Une partie de ces plateformes peut être couverte pour la synchronisation via Last.fm ou ListenBrainz, sans intégration dédiée.
+
 ## 5. Contraintes
 
 - **Dépendance aux API tierces** : les conditions d'accès des plateformes évoluent et peuvent être restreintes. Aucune fonctionnalité essentielle ne doit dépendre d'une seule plateforme.
