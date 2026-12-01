@@ -34,3 +34,9 @@ Thumbs.db
 
 # Documents privés (à conserver hors du dépôt public)
 private/
+
+# Généré
+**/src/generated/
+*.tsbuildinfo
+next-env.d.ts
+.env.local

@@ -1,0 +1,12 @@
+packages:
+  - apps/*
+  - packages/*
+
+onlyBuiltDependencies:
+  - '@prisma/engines'
+  - prisma
+
+ignoredBuiltDependencies:
+  - '@nestjs/core'
+  - sharp
+  - unrs-resolver
